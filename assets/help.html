@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Basketball help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Basketball help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#kinds-of-games">Kinds of games</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Basketball by ear</a></li>
+</ul>
+</nav>
+<p>A fast little basketball game in the style of the LED handhelds of the late 1970s. You can play it entirely by ear. It also has a picture made of lights for sighted players. Both play the same game by the same rules.</p>
+<p>Bring the ball up the court, slip past the defenders, and let go of your shot at the right moment.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-basketball/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Press the Space bar to start your turn.</li>
+<li>Move with the arrow keys. Up Arrow goes toward the hoop.</li>
+<li>Hold the Space bar to shoot. Let go on the note with a bell in it, or on the marked light.</li>
+<li>If you miss, move to the bouncing ball and press R.</li>
+<li>Then the other side has the ball.</li></ol>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrows</th><td>Move. Hold one to keep moving.</td></tr>
+<tr><th scope="row">Space bar</th><td>Start your turn. Hold it to shoot, and let go to throw.</td></tr>
+<tr><th scope="row">R</th><td>Jump for a rebound</td></tr>
+<tr><th scope="row">S</th><td>Score</td></tr>
+<tr><th scope="row">T</th><td>Seconds left to shoot</td></tr>
+<tr><th scope="row">C</th><td>Quarter and time left</td></tr>
+<tr><th scope="row">D</th><td>Where the defenders are</td></tr>
+<tr><th scope="row">L</th><td>Where you are, and the right power from there</td></tr>
+<tr><th scope="row">B</th><td>Where the hoop is, with its sound</td></tr>
+<tr><th scope="row">G</th><td>Everything about the game</td></tr>
+<tr><th scope="row">K</th><td>Shooting numbers</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<p>The question keys never change the game.</p>
+<h2 id="rules">Rules</h2>
+<ul><li>The court has 7 columns and 5 rows. The hoop is just past the middle of row 5. You start in the middle of row 1.</li>
+<li>Two or three defenders guard the hoop or chase you. They notice you when you are close or in a clear line with them.</li>
+<li>A defender beside you warns for half a second, then grabs for the ball. If you have moved away, nothing happens.</li>
+<li>A shot may go in or not. It depends on how far you are, how close you let go to the right power, and how many defenders are beside you. No shot is certain.</li>
+<li>A score is 2 points. With three-point shots on, a shot from 5 or more steps away is 3.</li>
+<li>After a miss, the ball bounces for half a second before anyone can take it. Press R on it or beside it. A defender takes it by standing on it. If you get it, you have 24 seconds again.</li>
+<li>You lose the ball on a steal, a lost rebound, or after 24 seconds without a shot.</li>
+<li>A game has four quarters of 90 seconds. The clocks run only during turns. A shot in the air when time ends still counts.</li>
+<li>A tied game goes to overtime, unless you choose otherwise.</li></ul>
+<h2 id="kinds-of-games">Kinds of games</h2>
+<ul><li><strong>Play the computer:</strong> you are Home, against two defenders. The computer's own turns are played in a moment and you hear the result. Settings can have them played out instead.</li>
+<li><strong>Challenge the computer:</strong> three quicker defenders, and three-point shots.</li>
+<li><strong>Two players:</strong> two people take turns at the keyboard. Both teams' first turns meet the same defense, and so on, so it is fair.</li>
+<li><strong>Custom game:</strong> choose the difficulty, players, defenders, quarters, their length, three-point shots, and what happens in a tie.</li>
+<li><strong>Practice:</strong> a shot meter, an empty court, one defender standing still, and moving defenders. Practice has no clocks. Moving defenders use the difficulty of the custom game.</li></ul>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Basketball</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. Mono replaces left and right with ticks that you can count.</li>
+<li>The computer's turns: quick, or played out so you can listen</li>
+<li>Defender sounds: from where you are, or from the middle of the court</li>
+<li>Sound delay: makes up for wireless headphones when you shoot</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Basketball by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Learn the sounds. Play your steps in rows 1 to 5, then "Shot meter, the right power".</li>
+<li>Go back and open Shot meter. Press Space to start. Then hold Space, and let go on the bell. The game tells you how close you were.</li>
+<li>Open Empty court. Walk to the hoop and shoot. Press R after a miss, once the ball bounces.</li>
+<li>Open One defender standing still. Walk around the defender and listen.</li>
+<li>Open Moving defenders. When you hear three quick chirps, step away.</li></ol>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th><th scope="col">In mono</th></tr></thead><tbody><tr><th scope="row">Your step</th><td>A bounce with a note. Five notes, higher toward the hoop. Left or right shows your column.</td><td>Ticks count columns from the middle</td></tr>
+<tr><th scope="row">You stand still</th><td>The same bounce, quieter, every 0.6 seconds</td><td>The same</td></tr>
+<tr><th scope="row">Defender 1</th><td>A low growl</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Defender 2</th><td>Two quick thin buzzes</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Defender 3</th><td>A high wobble</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A defender nearer the hoop than you</th><td>Its note is higher</td><td>The same</td></tr>
+<tr><th scope="row">A defender is close</th><td>Its sound comes more often</td><td>The same</td></tr>
+<tr><th scope="row">A defender reaches for the ball</th><td>Three quick rising chirps</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The defender missed</th><td>One falling chirp</td><td>The same</td></tr>
+<tr><th scope="row">Shot meter</th><td>Ten rising notes. The right one has a bell in it.</td><td>The same</td></tr>
+<tr><th scope="row">The ball in the air</th><td>Quick notes that rise, then fall</td><td>The same</td></tr>
+<tr><th scope="row">It goes in</th><td>The swish of a net, then a beep for each point</td><td>The same</td></tr>
+<tr><th scope="row">It misses</th><td>Three knocks on the rim</td><td>The same</td></tr>
+<tr><th scope="row">Loose ball</th><td>Two bell notes that repeat. The note is the row, as for your steps. The side is from where you stand.</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Rebound</th><td>Two rising notes</td><td>The same</td></tr>
+<tr><th scope="row">A jump too soon or too far</th><td>A dull rush of air</td><td>The same</td></tr>
+<tr><th scope="row">Edge of the court, or a bump</th><td>A low thud, or a thud with a hiss</td><td>The same</td></tr>
+<tr><th scope="row">Last five seconds to shoot</th><td>One thin tick a second</td><td>The same</td></tr>
+<tr><th scope="row">You lose the ball</th><td>A low falling pair</td><td>The same</td></tr>
+<tr><th scope="row">End of a quarter</th><td>A long horn</td><td>The same</td></tr></tbody></table>
+<p>A defender's sound is heard as soon as it moves. Two defenders never sound at the same instant.</p>
+<h3 id="finding-things">Finding things</h3>
+<ul><li><strong>The hoop:</strong> press B. You hear it from its side, then how many steps.</li>
+<li><strong>A defender:</strong> its side is left or right of you. If its note does not change when you step up, it stepped up too.</li>
+<li><strong>The loose ball:</strong> its note is on the same scale as your steps. If it is higher than your last step, go up.</li></ul>
+<p>If you would rather hear the defenders' places on the court than from where you stand, change Defender sounds in Settings.</p>
+<h3 id="shooting">Shooting</h3>
+<p>The bell comes on the second note right under the hoop, and one note later for each step you are farther away. So you can also count: press L to hear the power from where you are. Sighted players see the same light marked on the meter.</p>
+<p>You cannot move while you hold the shot. A defender can still reach for the ball.</p>
+<h3 id="if-you-always-seem-late">If you always seem late</h3>
+<p>Wireless headphones can play sounds a tenth of a second late or more. Open Settings, then Sound delay, and choose a number. Your shot then counts from what you heard. Raise it until the shot meter practice agrees with your ears.</p>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Ring the bell.</strong> Get "Just the right power" five times in a row in Shot meter.</li>
+<li><strong>Name the row.</strong> In Empty court, walk about, say your row, then press L.</li>
+<li><strong>Go around.</strong> With one defender standing still, get to row 5 without a bump.</li>
+<li><strong>Slip away.</strong> In Moving defenders, stand still until you hear the chirps, then step away. Do it five times.</li>
+<li><strong>Second chance.</strong> Miss on purpose, by letting go at once, and get the rebound.</li></ol>
+<h3 id="left-and-right-with-one-ear-or-one-speaker">Left and right with one ear or one speaker</h3>
+<p>Choose mono under Speakers in Settings. Ticks then take the place of left and right:</p>
+<ul><li><strong>Low ticks before a sound:</strong> it is to the left.</li>
+<li><strong>High ticks after a sound:</strong> it is to the right.</li>
+<li><strong>How many ticks:</strong> one is near, two is farther, three is far.</li>
+<li><strong>No ticks:</strong> it is straight ahead.</li></ul>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-basketball/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>

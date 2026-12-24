@@ -1,0 +1,190 @@
+# LED Basketball
+
+A fast little basketball game in the style of the LED handhelds of the late
+1970s. You can play it entirely by ear. It also has a picture made of lights
+for sighted players. Both play the same game by the same rules.
+
+Bring the ball up the court, slip past the defenders, and let go of your shot
+at the right moment.
+
+## Start
+
+On Windows, download the installer from the [latest
+release](https://github.com/krperry/led-basketball/releases/latest) and run
+it. You do not need Python or an administrator password. The installer is not
+signed, so Windows may warn about it.
+
+To run from the source code instead, install [uv](https://docs.astral.sh/uv/)
+and use:
+
+    uv run main.py
+
+It speaks through JAWS, NVDA or another running screen reader, and uses
+Windows speech if there is none.
+
+New to the game? Open Practice, then Learn the sounds.
+[ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
+
+## How to play
+
+1. Press the Space bar to start your turn.
+2. Move with the arrow keys. Up Arrow goes toward the hoop.
+3. Hold the Space bar to shoot. Let go on the note with a bell in it, or on
+   the marked light.
+4. If you miss, move to the bouncing ball and press R.
+5. Then the other side has the ball.
+
+## Keys
+
+| Key | What it does |
+|---|---|
+| Arrows | Move. Hold one to keep moving. |
+| Space bar | Start your turn. Hold it to shoot, and let go to throw. |
+| R | Jump for a rebound |
+| S | Score |
+| T | Seconds left to shoot |
+| C | Quarter and time left |
+| D | Where the defenders are |
+| L | Where you are, and the right power from there |
+| B | Where the hoop is, with its sound |
+| G | Everything about the game |
+| K | Shooting numbers |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+The question keys never change the game.
+
+## Rules
+
+- The court has 7 columns and 5 rows. The hoop is just past the middle of row
+  5. You start in the middle of row 1.
+- Two or three defenders guard the hoop or chase you. They notice you when you
+  are close or in a clear line with them.
+- A defender beside you warns for half a second, then grabs for the ball. If
+  you have moved away, nothing happens.
+- A shot may go in or not. It depends on how far you are, how close you let go
+  to the right power, and how many defenders are beside you. No shot is
+  certain.
+- A score is 2 points. With three-point shots on, a shot from 5 or more steps
+  away is 3.
+- After a miss, the ball bounces for half a second before anyone can take it.
+  Press R on it or beside it. A defender takes it by standing on it. If you
+  get it, you have 24 seconds again.
+- You lose the ball on a steal, a lost rebound, or after 24 seconds without a
+  shot.
+- A game has four quarters of 90 seconds. The clocks run only during turns. A
+  shot in the air when time ends still counts.
+- A tied game goes to overtime, unless you choose otherwise.
+
+## Kinds of games
+
+- **Play the computer:** you are Home, against two defenders. The computer's
+  own turns are played in a moment and you hear the result. Settings can have
+  them played out instead.
+- **Challenge the computer:** three quicker defenders, and three-point shots.
+- **Two players:** two people take turns at the keyboard. Both teams' first
+  turns meet the same defense, and so on, so it is fair.
+- **Custom game:** choose the difficulty, players, defenders, quarters, their
+  length, three-point shots, and what happens in a tie.
+- **Practice:** a shot meter, an empty court, one defender standing still, and
+  moving defenders. Practice has no clocks. Moving defenders use the
+  difficulty of the custom game.
+
+## Settings
+
+The game remembers your choices and high scores in `%APPDATA%\LED Basketball`.
+
+- Sounds for blind players: on or off. When off, a game has only the arcade
+  sounds and no speech.
+- Announcements: full, short or off
+- Speakers: stereo or mono. Mono replaces left and right with ticks that you
+  can count.
+- The computer's turns: quick, or played out so you can listen
+- Defender sounds: from where you are, or from the middle of the court
+- Sound delay: makes up for wireless headphones when you shoot
+- Volumes: a master volume and one for each kind of sound. Each can be turned
+  off.
+- Display: brightness, high contrast, full screen. The window can be any size.
+- Opening announcement: on, off, or play it now
+- Try the sound device again: if it did not open at the start
+- Restore the default settings: asks first
+
+Settings change what you hear and see. They never make the game easier. Your
+screen reader sets the volume of the speech.
+
+## Menus
+
+Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape
+goes back. The mouse also works, but is never needed. Leaving the window stops
+the game. When you go on, three ticks count you in.
+
+## Opening announcement
+
+An announcer welcomes you each time the game starts. Any key skips it, and it
+can be turned off or played again in Settings. The words are in
+`assets/announcement.txt`. This makes `assets/welcome.wav` from them:
+
+    uv run make_announcement.py
+
+That uses Windows speech. To use a better voice, record the words and the last
+line as two 16-bit WAV files:
+
+    uv run make_announcement.py --voice words.wav --call shout.wav
+
+The other sounds in it are made by `sounds.py`. There is no music. If the file
+is missing, the game's own speech welcomes you.
+
+## Build the Windows installer
+
+    pwsh -File build.ps1
+
+This compiles the game with PyInstaller, runs a self-test on the result and
+makes `dist/LEDBasketballSetup-<version>.exe` with Inno Setup 6. The installer
+needs no administrator password, and players do not need Python. If Inno Setup
+is not in `C:\tools\Inno Setup 6`, change the path in `build.ps1`.
+
+The game is made for Windows. The rules, sounds and picture should also work
+on Linux and macOS, but that has not been tried.
+
+## Make a release
+
+1. Set the new version in `main.py` and `pyproject.toml`.
+2. Add a part for it to the top of `CHANGELOG.md`.
+3. Commit and push to `main`.
+4. Run `pwsh -File release.ps1`.
+
+This runs the tests, builds the installer, and publishes it on GitHub with the
+changelog's part as the notes. You need the [GitHub command
+line](https://cli.github.com/).
+
+## Files
+
+- `game.py`: the rules, with no sound, picture or keys
+
+- `engine.py`: the steady clock under the rules
+- `main.py`: this game's keys, words and use of sounds
+- `shell.py`: menus, speech, settings and the window
+- `sounds.py` and `waves.py`: every sound, made from arithmetic
+- `picture.py` and `panel.py`: the drawing
+- `make_announcement.py`, `make_icon.py` and `make_help.py`: make the files in
+  `assets`
+- `tests/`: run with `uv run pytest`
+
+More to read: [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH.md](RESEARCH.md),
+[TESTING.md](TESTING.md), [CHECKLIST.md](CHECKLIST.md),
+[CHANGELOG.md](CHANGELOG.md) and [ANNOUNCEMENT.md](ANNOUNCEMENT.md).
+
+## License and credits
+
+LED Basketball is open source under the [MIT License](LICENSE). It is by Ken
+Perry and builds on [LED Baseball](https://github.com/krperry/led-baseball)
+and [LED Football](https://github.com/krperry/mattal-football).
+
+The installer also contains Python, pygame-ce (LGPL), numpy,
+accessible_output2 and other libraries under their own licenses. Their texts
+are in the `licenses` folder where the game is installed.
+
+This is a new game in the style of the late 1970s. It is not connected with
+Mattel or any other maker, and contains no part of their programs, manuals or
+artwork.
