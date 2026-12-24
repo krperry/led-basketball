@@ -1,8 +1,7 @@
 # LED Basketball 1.0: take it to the hoop, by ear
 
 Remember the little sports games with the red lights? LED Basketball is a new
-one, made today in that style. It is a free Windows game for blind and sighted
-players alike.
+one, made today in that style. It is a free Windows game.
 
 You bring the ball up a small court with the arrow keys. Defenders guard the
 hoop or come after you. Each has its own sound, and you hear where it is and
