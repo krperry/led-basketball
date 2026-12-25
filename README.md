@@ -1,11 +1,13 @@
 # LED Basketball
 
-A fast little basketball game in the style of the LED handhelds of the late
-1970s. You can play it entirely by ear. It also has a picture made of lights
-for sighted players. Both play the same game by the same rules.
+Mattel's little Basketball handheld of 1978, made again for blind and sighted
+players. You can play it entirely by ear. It also has a picture made of
+lights. Both play the same game by the same rules.
 
-Bring the ball up the court, slip past the defenders, and let go of your shot
-at the right moment.
+Five defenders guard the basket. You have 24 seconds. Find an opening and
+shoot before it closes.
+
+There is also a new game with a shot meter, steals and rebounds.
 
 ## Start
 
@@ -22,10 +24,67 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
-## How to play
+## The original game
+
+Choose Speed 1 in the main menu. At speed 2 the defense is twice as fast. Slow
+speed is ours, for learning.
+
+1. Visitor starts in the right rear corner, and Home in the left one. One
+   person can play for both teams, or two people take turns.
+2. Press an arrow to start. Each press is one step. You cannot step onto a
+   defender.
+3. When you hear two quick bells, nobody is in the way. Press the Space bar to
+   shoot.
+4. If you miss, or a defender stops the ball, it falls back toward the rear
+   line. Get in its way to win it back.
+
+The rules:
+
+- The court has 5 columns and 4 rows. The basket is behind the middle of row
+  4.
+- A shot flies straight or diagonally, one light every third of a second. It
+  goes in from the 11 places below, unless a defender is in its way when it
+  gets there.
+- Each defender keeps to its own part of the court. They never steal the ball
+  and never come to row 1.
+- A basket is 2 points. You start again from your corner with what is left of
+  your 24 seconds, so score as often as you can.
+- After 24 seconds, or when the ball goes out, the other team has it.
+- There are four quarters of 2 and a half minutes. The clock counts 12
+  minutes, as the manual says. Visitor opens quarters 1 and 3, and Home 2 and
+  4.
+
+The places to shoot from are marked X. Your step has a second, higher note
+there.
+
+    row 4   X X . X X
+    row 3   . X X X .
+    row 2   X . X . X
+    row 1   . . X . .
+
+| Key | What it does |
+|---|---|
+| Arrows | One step for each press |
+| Space bar | Shoot |
+| S | Score. Down Arrow also tells it before you start, as on the original. |
+| T | Seconds left of the 24 |
+| C | Quarter and game clock |
+| D | Where the defenders are |
+| L | Where you are, and whether the way is clear |
+| B | Where the loose ball or the basket is |
+| G | Everything about the game |
+| Backspace, F1, Escape | As in the new game |
+
+Original game options sets 2 to 5 defenders and the length of a quarter. Only
+games with the original's options count for the high score.
+
+[RESEARCH.md](RESEARCH.md) says how the original was measured and what is not
+known.
+
+## How to play the new game
 
 1. Press the Space bar to start your turn.
 2. Move with the arrow keys. Up Arrow goes toward the hoop.
@@ -34,7 +93,7 @@ New to the game? Open Practice, then Learn the sounds.
 4. If you miss, move to the bouncing ball and press R.
 5. Then the other side has the ball.
 
-## Keys
+## Keys of the new game
 
 | Key | What it does |
 |---|---|
@@ -55,7 +114,7 @@ New to the game? Open Practice, then Learn the sounds.
 
 The question keys never change the game.
 
-## Rules
+## Rules of the new game
 
 - The court has 7 columns and 5 rows. The hoop is just past the middle of row
   5. You start in the middle of row 1.
@@ -77,7 +136,7 @@ The question keys never change the game.
   shot in the air when time ends still counts.
 - A tied game goes to overtime, unless you choose otherwise.
 
-## Kinds of games
+## Kinds of new games
 
 - **Play the computer:** you are Home, against two defenders. The computer's
   own turns are played in a moment and you hear the result. Settings can have
@@ -160,7 +219,9 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the original, with no sound, picture or keys
+- `handheld.py`: the keys, words and sounds of the original
+- `game.py`: the rules of the new game
 
 - `engine.py`: the steady clock under the rules
 - `main.py`: this game's keys, words and use of sounds
@@ -185,6 +246,5 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
-artwork.
+This is a fan-made game. It is not connected with Mattel, and contains no part
+of its programs, manuals, recordings or artwork.

@@ -3,6 +3,16 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0, 25 December 2026
+
+- The main game is now Mattel's Basketball of 1978. Its rules come from the
+  manual. The start, the moves of the defense, the speed of the ball and the
+  sounds were measured in videos of a working one.
+- Speed 1, speed 2, and a slow speed that is not in the original
+- Options: 2 to 5 defenders, and shorter or longer quarters
+- Two bells tell you when nobody is between you and the basket
+- The game of version 1.0 is still here, under New game.
+
 ## 1.0.1, 24 December 2026
 
 - Pressing Enter, Space, Right Arrow or Escape during the opening announcement

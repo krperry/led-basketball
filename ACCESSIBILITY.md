@@ -4,9 +4,26 @@ You need no sight, no stereo and no fast speech to play. The sounds and the
 picture show the same game at the same moment. Neither tells more than the
 other, and playing by ear is not an easier game.
 
+## The original game by ear
+
+1. In Help, open Learn the sounds. The sounds that begin with "Original game"
+   are near the end.
+2. Choose Slow speed. Press Up Arrow or Left Arrow to start.
+3. Walk about, one press for each step. A step with a second, higher note is a
+   place to shoot from.
+4. The five defenders buzz one after the other, from left to right. A higher
+   buzz is nearer the basket than you.
+5. When you hear two quick bells, press Space at once.
+6. After a short beep or a rattle, listen for the ball. It falls toward row 1.
+   Get in its way.
+
+Press L for your place and whether the way is clear, or D for the defenders.
+
+The rest of this page is about the new game.
+
 ## The first ten minutes
 
-1. In the main menu, open Practice, then Learn the sounds. Play your steps in
+1. In the main menu, open New game, then Practice, then Learn the sounds. Play your steps in
    rows 1 to 5, then "Shot meter, the right power".
 2. Go back and open Shot meter. Press Space to start. Then hold Space, and let
    go on the bell. The game tells you how close you were.

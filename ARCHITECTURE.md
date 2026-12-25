@@ -6,11 +6,13 @@ everything else.
 | File | Job | Knows about |
 |---|---|---|
 | `engine.py` | equal steps of time, and the list of events | nothing else |
-| `game.py` | rules, times, chances | `engine.py` |
+| `classic.py` | rules of the original | `engine.py` |
+| `handheld.py` | keys, words and sounds of the original | `classic.py`, `shell.py` |
+| `game.py` | rules of the new game | `engine.py` |
 | `waves.py` | tools for making sounds | nothing else |
 | `sounds.py` | this game's sounds | `waves.py` |
 | `panel.py` | lights, digits, menus and captions | nothing else |
-| `picture.py` | this game's field | `game.py`, `panel.py` |
+| `picture.py` | the court | `game.py`, `classic.py`, `panel.py` |
 | `shell.py` | menus, speech, settings, sound channels, main loop | `sounds.py`, `panel.py` |
 | `main.py` | this game's keys, words, menus and use of sounds | all of them |
 
@@ -18,7 +20,17 @@ everything else.
 Basketball, LED Sub Chase, LED Tank Battle, LED Bowling and LED Auto Race.
 Each game has its own copy, so each stands alone.
 
-## The game's state
+## Two games
+
+While the original is played, `App.original` is a `Handheld`. Methods of `App`
+marked `or_original` pass their work to it. Menus, settings, speech and sound
+are shared.
+
+In a step of the original's time, the defense moves first, then the ball, then
+the clocks. Its states are `ready`, `live`, `shot`, `free`, `pause` and
+`over`. The rest of this page is about the new game.
+
+## The new game's state
 
     ready -> live -> meter -> flight -> show -> ready, or over
                ^                 |

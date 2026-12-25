@@ -1,6 +1,7 @@
 """Draws the court, its lights and its numbers."""
 import pygame
 
+import classic
 from game import (COLUMNS, FLIGHT, HOOP, LEVELS, LIVE, LOOSE, METER, READY,
                   ROWS, SHOW, THREE_POINT, distance, right_power)
 from panel import BLACK, BOARD, RED, WHITE, YELLOW, Panel
@@ -94,6 +95,45 @@ class Court(Panel):
         level = game.power if game.state == METER else 0
         self.bar(surface, (1000, 200, 70, 440), level, LEVELS,
                  (right_power(game.place) - 1,), "POWER")
+
+
+    # ---- the original game -----------------------------------------------
+    def original(self, surface, game) -> None:
+        """Twenty lights and the basket, as on the handheld."""
+        def place(where):
+            return 600 + (where[0] - 2) * 150, 610 - where[1] * 110
+
+        color = WHITE if self.contrast else (170, 120, 80)
+        pygame.draw.rect(surface, color, (240, 225, 720, 440), 3)
+        pygame.draw.rect(surface, color, (510, 225, 180, 160), 2)
+        pygame.draw.circle(surface, color, (600, 385), 90, 2)
+        pygame.draw.line(surface, WHITE, (540, 160), (660, 160), 6)
+        shown = game.state == classic.PAUSE and game.good
+        self.light(surface, (600, 190), "dot" if shown else "ring", YELLOW,
+                   20)
+        for x in range(classic.COLUMNS):
+            for y in range(classic.ROWS):
+                self.light(surface, place((x, y)), "off")
+                if (x, y) in classic.SPOTS:      # a shot can go in from here
+                    left, top = place((x, y))
+                    pygame.draw.line(surface, color, (left - 20, top + 36),
+                                     (left + 20, top + 36), 3)
+        for guard in game.defenders:
+            self.light(surface, place(guard), "frame", BLUE, 20)
+        self.light(surface, place(game.place),
+                   "dot" if game.ball is None else "ring", RED, 22)
+        if game.ball and classic.inside(game.ball):
+            self.light(surface, place(game.ball), "dot", YELLOW, 12)
+        self.window(surface, (300, 24), "HOME", f"{game.scores[1]:3d}", 28)
+        self.window(surface, (490, 24), "QUARTER", str(game.quarter), 28)
+        self.window(surface, (690, 24), "MINUTES", f"{game.minutes:2d}", 28)
+        self.window(surface, (900, 24), "VISITOR", f"{game.scores[0]:3d}",
+                    28)
+        x = 180 if game.team == classic.HOME else 1020
+        self.light(surface, (x, 72), "right" if x < 600 else "left", YELLOW,
+                   16)
+        self.window(surface, (140, 300), "24 SECONDS",
+                    f"{int(game.shot_clock + 0.99):02d}", 34)
 
 
 def draw_icon(big: pygame.Surface) -> None:
