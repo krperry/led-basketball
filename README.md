@@ -29,8 +29,8 @@ New to the game? Open Help, then Learn the sounds.
 
 ## The original game
 
-Choose Speed 1 in the main menu. At speed 2 the defense is twice as fast. Slow
-speed is ours, for learning.
+Choose Play. It starts at speed 1. Options has speed 2, where the defense is
+twice as fast, and a slow speed that is ours, for learning.
 
 1. Visitor starts in the right rear corner, and Home in the left one. One
    person can play for both teams, or two people take turns.
@@ -76,15 +76,18 @@ there.
 | L | Where you are, and whether the way is clear |
 | B | Where the loose ball or the basket is |
 | G | Everything about the game |
-| Backspace, F1, Escape | As in the new game |
+| Backspace, F1, Escape | As in the new kinds |
 
-Original game options sets 2 to 5 defenders and the length of a quarter. Only
+Options also sets 2 to 5 defenders and the length of a quarter. Only
 games with the original's options count for the high score.
 
 [RESEARCH.md](RESEARCH.md) says how the original was measured and what is not
 known.
 
-## How to play the new game
+## How to play the new kinds
+
+Choose one in Options, under Kind of game. Their practice is there too, under
+Practice for the new kinds of game.
 
 1. Press the Space bar to start your turn.
 2. Move with the arrow keys. Up Arrow goes toward the hoop.
@@ -93,7 +96,7 @@ known.
 4. If you miss, move to the bouncing ball and press R.
 5. Then the other side has the ball.
 
-## Keys of the new game
+## Keys of the new kinds
 
 | Key | What it does |
 |---|---|
@@ -114,7 +117,7 @@ known.
 
 The question keys never change the game.
 
-## Rules of the new game
+## Rules of the new kinds
 
 - The court has 7 columns and 5 rows. The hoop is just past the middle of row
   5. You start in the middle of row 1.
@@ -136,7 +139,7 @@ The question keys never change the game.
   shot in the air when time ends still counts.
 - A tied game goes to overtime, unless you choose otherwise.
 
-## Kinds of new games
+## The new kinds of game
 
 - **Play the computer:** you are Home, against two defenders. The computer's
   own turns are played in a moment and you hear the result. Settings can have

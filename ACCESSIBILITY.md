@@ -8,7 +8,8 @@ other, and playing by ear is not an easier game.
 
 1. In Help, open Learn the sounds. The sounds that begin with "Original game"
    are near the end.
-2. Choose Slow speed. Press Up Arrow or Left Arrow to start.
+2. In Options, set Speed to slow. Choose Play. Press Up Arrow or Left Arrow to
+   start.
 3. Walk about, one press for each step. A step with a second, higher note is a
    place to shoot from.
 4. The five defenders buzz one after the other, from left to right. A higher
@@ -19,14 +20,15 @@ other, and playing by ear is not an easier game.
 
 Press L for your place and whether the way is clear, or D for the defenders.
 
-The rest of this page is about the new game.
+The rest of this page is about the new kinds of game. Their practice is in
+Options, under Practice for the new kinds of game.
 
-## The first ten minutes
+## The first ten minutes with the new kinds
 
-1. In the main menu, open New game, then Practice, then Learn the sounds. Play your steps in
-   rows 1 to 5, then "Shot meter, the right power".
-2. Go back and open Shot meter. Press Space to start. Then hold Space, and let
-   go on the bell. The game tells you how close you were.
+1. In Help, open Learn the sounds. Play your steps in rows 1 to 5, then "Shot
+   meter, the right power".
+2. In Options, open the practice, then Shot meter. Press Space to start. Then
+   hold Space, and let go on the bell. The game tells you how close you were.
 3. Open Empty court. Walk to the hoop and shoot. Press R after a miss, once
    the ball bounces.
 4. Open One defender standing still. Walk around the defender and listen.
@@ -36,23 +38,27 @@ The rest of this page is about the new game.
 
 | What it is | What you hear | In mono |
 |---|---|---|
-| Your step | A bounce with a note. Five notes, higher toward the hoop. Left or right shows your column. | Ticks count columns from the middle |
+| Your step | A bounce with a note. Five notes, higher toward the hoop. Left
+   or right shows your column. | Ticks count columns from the middle |
 | You stand still | The same bounce, quieter, every 0.6 seconds | The same |
 | Defender 1 | A low growl | Ticks tell the side |
 | Defender 2 | Two quick thin buzzes | Ticks tell the side |
 | Defender 3 | A high wobble | Ticks tell the side |
 | A defender nearer the hoop than you | Its note is higher | The same |
 | A defender is close | Its sound comes more often | The same |
-| A defender reaches for the ball | Three quick rising chirps | Ticks tell the side |
+| A defender reaches for the ball | Three quick rising chirps | Ticks tell the
+   side |
 | The defender missed | One falling chirp | The same |
 | Shot meter | Ten rising notes. The right one has a bell in it. | The same |
 | The ball in the air | Quick notes that rise, then fall | The same |
 | It goes in | The swish of a net, then a beep for each point | The same |
 | It misses | Three knocks on the rim | The same |
-| Loose ball | Two bell notes that repeat. The note is the row, as for your steps. The side is from where you stand. | Ticks tell the side |
+| Loose ball | Two bell notes that repeat. The note is the row, as for your
+   steps. The side is from where you stand. | Ticks tell the side |
 | Rebound | Two rising notes | The same |
 | A jump too soon or too far | A dull rush of air | The same |
-| Edge of the court, or a bump | A low thud, or a thud with a hiss | The same |
+| Edge of the court, or a bump | A low thud, or a thud with a hiss | The same
+   |
 | Last five seconds to shoot | One thin tick a second | The same |
 | You lose the ball | A low falling pair | The same |
 | End of a quarter | A long horn | The same |
