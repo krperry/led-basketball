@@ -76,7 +76,7 @@ there.
 | L | Where you are, and whether the way is clear |
 | B | Where the loose ball or the basket is |
 | G | Everything about the game |
-| Backspace, F1, Escape | As in the new kinds |
+| Backspace, F1, Escape | As in the extended games |
 
 Options also sets 2 to 5 defenders and the length of a quarter. Only
 games with the original's options count for the high score.
@@ -84,10 +84,24 @@ games with the original's options count for the high score.
 [RESEARCH.md](RESEARCH.md) says how the original was measured and what is not
 known.
 
-## How to play the new kinds
+## Choose a game
 
-Choose one in Options, under Kind of game. Their practice is there too, under
-Practice for the new kinds of game.
+The main menu has these lines, in this order:
+
+1. **Play** starts the chosen game at once.
+2. **Game type** is original or extended. Original is the game of the
+   handheld. Extended has the newer games.
+3. **Extended game** chooses one of the newer games. This line is there only
+   when Game type is extended.
+4. **Options** has the options of that type.
+5. **High scores**, **Settings** and **Help** come last.
+
+The game remembers what you chose, also the next time you start it.
+
+## How to play the extended games
+
+Set Game type to extended, and choose one under Extended game. Their practice
+is in Options, under Practice.
 
 1. Press the Space bar to start your turn.
 2. Move with the arrow keys. Up Arrow goes toward the hoop.
@@ -96,7 +110,7 @@ Practice for the new kinds of game.
 4. If you miss, move to the bouncing ball and press R.
 5. Then the other side has the ball.
 
-## Keys of the new kinds
+## Keys of the extended games
 
 | Key | What it does |
 |---|---|
@@ -117,7 +131,7 @@ Practice for the new kinds of game.
 
 The question keys never change the game.
 
-## Rules of the new kinds
+## Rules of the extended games
 
 - The court has 7 columns and 5 rows. The hoop is just past the middle of row
   5. You start in the middle of row 1.
@@ -139,7 +153,7 @@ The question keys never change the game.
   shot in the air when time ends still counts.
 - A tied game goes to overtime, unless you choose otherwise.
 
-## The new kinds of game
+## The extended games
 
 - **Play the computer:** you are Home, against two defenders. The computer's
   own turns are played in a moment and you hear the result. Settings can have
@@ -227,6 +241,7 @@ line](https://cli.github.com/).
 - `game.py`: the rules of the new game
 
 - `engine.py`: the steady clock under the rules
+- `gamemenu.py`: the main menu, with the games and their options
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic

@@ -291,21 +291,19 @@ def test_the_end_of_a_game_and_the_high_score(app):
     assert app.page == "Main menu"
 
 
+ALL_GAMES = [*(name for names in main.App.GAMES.values()
+               for name in names), *main.App.PAGES[main.DRILLS]]
+
+
 def test_every_kind_of_game_starts_and_draws(app):
-    assert app.chosen[main.KIND] == main.ORIGINAL
-    for kind in [*main.App.KINDS, *main.App.PAGES[main.DRILLS]]:
-        for line in ("Play" if kind in main.App.KINDS else kind,):
-            if line in app.actions():
-                app.leave_game()
-                if line == "Play":
-                    app.chosen[main.KIND] = kind
-                app.actions()[line]()
-                assert app.page == "game", line
-                if line == "Play":
-                    assert bool(app.original) == (kind == main.ORIGINAL)
-                press(app, pygame.K_SPACE)
-                run_for(app, 0.5)
-                app.draw()
+    for line in ALL_GAMES:
+        if line in app.actions():
+            app.leave_game()
+            app.actions()[line]()
+            assert app.page == "game", line
+            press(app, pygame.K_SPACE)
+            run_for(app, 0.5)
+            app.draw()
 
 
 def test_higher_notes_are_nearer_the_hoop():

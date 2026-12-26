@@ -88,7 +88,7 @@ the player. This table compares how often each light had a defender at speed
 
 ## The new game
 
-The new kinds of game are not from any handheld. These are their own ideas:
+The extended games are not from any handheld. These are their own ideas:
 
 - A court of 7 by 5 with the hoop past the last row
 - A power meter whose right light depends on the distance

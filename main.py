@@ -8,6 +8,8 @@ import shell
 from game import (COLUMNS, DOWN, HOOP, LEFT, LIVE, LOOSE, METER, MIDDLE,
                   MOVING, OVER, READY, RIGHT, ROWS, TEAMS, UP, ComputerPlayer,
                   Game, Rules, distance, right_power)
+from gamemenu import (DRILLS, EXTENDED, HOW_EXTENDED, ORIGINAL,
+                      THE_ORIGINAL, GameMenu, choices)
 from handheld import GUARDS, HOW_ORIGINAL, LENGTH, LENGTHS, Handheld
 from picture import Court
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
@@ -73,14 +75,12 @@ def or_original(method):
     return run
 
 
-KIND, ORIGINAL, SPEED = "Kind of game", "the original", "Speed"
-MORE = "Options of the new kinds of game"
-DRILLS = "Practice for the new kinds of game"
+SPEED = "Speed"
 
 
-class App(Shell):
+class App(GameMenu, Shell):
     NAME = "LED Basketball"
-    VERSION = "1.2.0"                    # keep the same as pyproject.toml
+    VERSION = "1.3.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "player": "Player volume", "defender 0": "Defender volume",
         "defender 1": "Defender volume", "defender 2": "Defender volume",
@@ -88,13 +88,17 @@ class App(Shell):
         "clock": "Clock volume", "arcade": "Score volume"}
     VOLUME_LINES = ("Player volume", "Defender volume", "Warning volume",
                     "Ball volume", "Clock volume", "Score volume")
-    KINDS = {ORIGINAL: "",
-             "new, against the computer": "Play the computer",
-             "new, challenge": "Challenge the computer",
-             "new, two players": "Two players",
-             "new, custom": "Start the custom game"}
+    GAMES = {
+        ORIGINAL: (THE_ORIGINAL,),
+        EXTENDED: ("Play the computer", "Challenge the computer",
+                   "Two players", "Custom game")}
+    GAME_OPTIONS = {
+        ORIGINAL: [SPEED, GUARDS, LENGTH],
+        EXTENDED: ["Difficulty", "Players", "Defenders", "Quarters",
+                   "Seconds in a quarter", "Three-point shots",
+                   "Tied games", DRILLS]}
     OPTIONS = {
-        KIND: (tuple(KINDS), ORIGINAL),
+        **choices(GAMES),
         SPEED: (("1", "2", "slow"), "1"),
         GUARDS: (("5", "4", "3", "2"), "5"),
         LENGTH: (tuple(LENGTHS), "2 and a half minutes"),
@@ -115,20 +119,16 @@ class App(Shell):
         "Clock volume": (VOLUMES, "40"),
         "Score volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
-        "Options": [KIND, SPEED, GUARDS, LENGTH, MORE, DRILLS],
-        MORE: ["Difficulty", "Players", "Defenders", "Quarters",
-               "Seconds in a quarter", "Three-point shots", "Tied games"],
         DRILLS: ["Shot meter", "Empty court", "One defender standing still",
                  "Moving defenders", "Practice guide"],
         "Settings": ["The computer's turns", "Defender sounds",
                      "Sound delay"],
-        "Help": [LEARN, QUIZ, HOW_ORIGINAL, "How to play the new kinds",
+        "Help": [LEARN, QUIZ, HOW_ORIGINAL, HOW_EXTENDED,
                  "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this game again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        HOW_ORIGINAL: handheld.HELP, "How to play the new kinds": HELP,
+        HOW_ORIGINAL: handheld.HELP, HOW_EXTENDED: HELP,
         "Practice guide": GUIDE,
         "About": [f"{NAME}, version {VERSION}. Mattel Electronics "
                   "Basketball of 1978, made again from its manual, and a new "
@@ -163,13 +163,14 @@ class App(Shell):
         c = self.chosen
         return {
             "Play": self.play_chosen,
+            THE_ORIGINAL: lambda: self.start_original(c[SPEED]),
             "Play the computer": lambda: self.start(
                 Rules(solo=True), "You are Home. ", "standard"),
             "Challenge the computer": lambda: self.start(
                 Rules("challenging", 3, three_points=True, solo=True),
                 "Challenge game. You are Home. ", "challenge"),
             "Two players": lambda: self.start(Rules(), "Two players. "),
-            "Start the custom game": lambda: self.start(Rules(
+            "Custom game": lambda: self.start(Rules(
                 c["Difficulty"], int(c["Defenders"]), int(c["Quarters"]),
                 float(c["Seconds in a quarter"]),
                 c["Three-point shots"] == "on",
@@ -188,14 +189,6 @@ class App(Shell):
             "Start this game again": lambda: (
                 self.start_original(self.original.speed) if self.original
                 else self.start(*self.restart))}
-
-    def play_chosen(self):
-        """The original, until the player picks another kind of game."""
-        kind = self.chosen[KIND]
-        if kind == ORIGINAL:
-            self.start_original(self.chosen[SPEED])
-        else:
-            self.actions()[self.KINDS[kind]]()
 
     def start_original(self, speed, seed=None):
         self.original = Handheld(self, speed, self.rng.randrange(10 ** 9)
