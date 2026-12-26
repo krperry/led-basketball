@@ -78,8 +78,14 @@ there.
 | G | Everything about the game |
 | Backspace, F1, Escape | As in the extended games |
 
-Options also sets 2 to 5 defenders and the length of a quarter. Only
-games with the original's options count for the high score.
+## Options of the original
+
+- **Speed:** 1; 2; slow. At first 1.
+- **Defenders in the original game:** 5, 4, 3 or 2. At first 5.
+- **Length of an original quarter:** 2 and a half minutes; 1 minute; 5
+  minutes. At first 2 and a half minutes.
+
+Only games with the original's options count for the high score.
 
 [RESEARCH.md](RESEARCH.md) says how the original was measured and what is not
 known.
@@ -165,7 +171,23 @@ The question keys never change the game.
   length, three-point shots, and what happens in a tie.
 - **Practice:** a shot meter, an empty court, one defender standing still, and
   moving defenders. Practice has no clocks. Moving defenders use the
-  difficulty of the custom game.
+  difficulty in Options.
+
+## Options of the extended games
+
+The Custom game uses these. Moving defenders, in Practice, uses the Difficulty
+too. The other games have settings of their own.
+
+- **Difficulty:** easy; standard; challenging. At first standard.
+- **Players:** one, against the computer; two, taking turns. At first one,
+  against the computer.
+- **Defenders:** 2 or 3. At first 2.
+- **Quarters:** 1, 2 or 4. At first 4.
+- **Seconds in a quarter:** 60, 90, 120 or 180. At first 90.
+- **Three-point shots:** off at first
+- **Tied games:** overtime; end in a tie. At first overtime.
+- **Practice:** Shot meter; Empty court; One defender standing still; Moving
+  defenders; Practice guide.
 
 ## Settings
 

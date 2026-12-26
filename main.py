@@ -51,7 +51,7 @@ HELP = [
     "now. Press it again for the full help in your web browser.",
 ]
 GUIDE = [
-    "Start with Learn the sounds, in the Practice menu.",
+    "Start with Learn the sounds, in Help.",
     "Then open Shot meter. There are no defenders and no clock. Each time you "
     "start from a new place. Hold the Space bar, and let go on the bell. The "
     "game tells you how close you were.",
