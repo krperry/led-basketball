@@ -73,7 +73,7 @@ there.
 | T | Seconds left of the 24 |
 | C | Quarter and game clock |
 | D | Where the defenders are |
-| L | Where you are, and whether the way is clear |
+| W | Where you are, and whether the way is clear |
 | B | Where the loose ball or the basket is |
 | G | Everything about the game |
 | Backspace, F1, Escape | As in the extended games |
@@ -127,11 +127,11 @@ is in Options, under Practice.
 | T | Seconds left to shoot |
 | C | Quarter and time left |
 | D | Where the defenders are |
-| L | Where you are, and the right power from there |
+| W | Where you are, and the right power from there |
 | B | Where the hoop is, with its sound |
 | G | Everything about the game |
 | K | Shooting numbers |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 

@@ -18,7 +18,7 @@ other, and playing by ear is not an easier game.
 6. After a short beep or a rattle, listen for the ball. It falls toward row 1.
    Get in its way.
 
-Press L for your place and whether the way is clear, or D for the defenders.
+Press W for your place and whether the way is clear, or D for the defenders.
 
 The rest of this page is about the extended games. Their practice is in
 Options, under Practice, when Game type is extended.
@@ -80,7 +80,7 @@ you stand, change Defender sounds in Settings.
 ## Shooting
 
 The bell comes on the second note right under the hoop, and one note later for
-each step you are farther away. So you can also count: press L to hear the
+each step you are farther away. So you can also count: press W to hear the
 power from where you are. Sighted players see the same light marked on the
 meter.
 
@@ -97,7 +97,7 @@ what you heard. Raise it until the shot meter practice agrees with your ears.
 
 1. **Ring the bell.** Get "Just the right power" five times in a row in Shot
    meter.
-2. **Name the row.** In Empty court, walk about, say your row, then press L.
+2. **Name the row.** In Empty court, walk about, say your row, then press W.
 3. **Go around.** With one defender standing still, get to row 5 without a
    bump.
 4. **Slip away.** In Moving defenders, stand still until you hear the chirps,
@@ -128,7 +128,7 @@ Settings, then Announcements, has three choices:
 - **Short:** fewer words.
 - **Off:** only what you must act on.
 
-Backspace says the last message again.
+Backspace or Grave, the key above Tab, says the last message again.
 
 ## If something is wrong
 

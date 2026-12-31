@@ -83,6 +83,7 @@ def test_asking_never_changes_the_game(app):
             (pygame.K_t, "10 seconds to shoot."),
             (pygame.K_c, "Quarter 1, 1 minute 1 second left."),
             (pygame.K_d, "Defender 1: 2 up. Defender 2: 1 down, 3 right."),
+            (pygame.K_w, "Column 2 of 7, row 3 of 5. Power 6."),
             (pygame.K_l, "Column 2 of 7, row 3 of 5. Power 6."),
             (pygame.K_b, "Hoop: 3 up, 2 right."),
             (pygame.K_k, "Home: 0 of 0 shots")):
